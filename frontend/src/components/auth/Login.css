@@ -1,0 +1,413 @@
+/* =========================
+   Govt / NIC Color System
+========================= */
+:root {
+  --gov-primary: #0b3c5d;
+  --gov-secondary: #1d70b8;
+  --gov-accent: #e87722;
+  --gov-bg: #f4f6f9;
+  --gov-border: #dcdcdc;
+  --gov-text: #212121;
+}
+
+/* =========================
+   Page Layout
+========================= */
+.login-container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+ background-color: #f4f6f9;
+
+
+
+
+  padding: 20px;
+  
+}
+
+/* =========================
+   Login Card
+========================= */
+.login-card {
+  background: #ffffff;
+  border: 1px solid var(--gov-border);
+  padding: 24px;
+  width: 100%;
+  max-width: 420px;
+}
+
+/* =========================
+   Header
+========================= */
+.login-header {
+  margin-bottom: 16px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--gov-border);
+  text-align: left;
+}
+
+.login-header h2 {
+  color: var(--gov-primary);
+  margin-bottom: 4px;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.login-header p {
+  color: #555;
+  font-size: 13px;
+}
+
+/* =========================
+   Form
+========================= */
+.login-form {
+  margin-bottom: 12px;
+}
+
+/* =========================
+   Login Tabs (Role Selection)
+========================= */
+.login-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.tab-btn {
+  padding: 10px 24px;
+  background: #ffffff;
+  color: var(--gov-primary);
+  border: 2px solid var(--gov-border);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.tab-btn:hover {
+  background: #f4f6f9;
+  border-color: var(--gov-secondary);
+}
+
+.tab-btn.active {
+  background: var(--gov-secondary);
+  color: #ffffff;
+  border-color: var(--gov-secondary);
+}
+
+.form-group {
+  margin-bottom: 14px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--gov-text);
+  font-weight: 500;
+  font-size: 14px;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 6px 8px;
+  border: 1px solid var(--gov-border);
+  font-size: 14px;
+  box-sizing: border-box;
+  color: #333333;
+  background-color: #fafbfc;
+}
+
+.form-group input::placeholder {
+  color: #999999;
+}
+
+.form-group input:focus {
+  outline: 2px solid var(--gov-secondary);
+  outline-offset: 1px;
+}
+
+/* =========================
+   Password Toggle Wrapper
+========================= */
+.password-input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.password-input-wrapper input {
+  padding-right: 40px;
+}
+
+.toggle-password-btn {
+  position: absolute;
+  right: 8px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #6b7280;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.2s;
+}
+
+.toggle-password-btn:hover {
+  color: var(--gov-secondary);
+}
+
+.toggle-password-btn:focus {
+  outline: 2px solid var(--gov-secondary);
+  outline-offset: 1px;
+  border-radius: 2px;
+}
+
+/* =========================
+   Submit Button
+========================= */
+.login-btn {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  padding: 6px 14px;
+  background: var(--gov-secondary);
+  color: #ffffff;
+  border: 1px solid var(--gov-secondary);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.login-btn:hover,
+.login-btn:focus {
+  background: #155a99;
+}
+
+.login-btn:disabled {
+  background: #cccccc;
+  border-color: #cccccc;
+  cursor: not-allowed;
+}
+
+/* =========================
+   Footer
+========================= */
+.login-footer {
+  text-align: center;
+  padding-top: 12px;
+  border-top: 1px solid var(--gov-border);
+}
+
+.login-footer p {
+  margin: 6px 0;
+  color: #555;
+  font-size: 13px;
+}
+
+.login-footer a {
+  color: var(--gov-secondary);
+  text-decoration: none;
+}
+
+.login-footer a:hover {
+  text-decoration: underline;
+  opacity: 0.9;
+}
+
+/* =========================
+   Accessibility
+========================= */
+button:focus,
+input:focus,
+a:focus {
+  outline: 2px solid var(--gov-secondary);
+  outline-offset: 2px;
+}
+
+/* =========================
+   Loading State (Govt Safe)
+========================= */
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  background: var(--gov-bg);
+}
+
+.loading-spinner {
+  width: 32px;
+  height: 32px;
+  border: 3px solid var(--gov-border);
+  border-top: 3px solid var(--gov-secondary);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 12px;
+}
+
+/* =========================
+   Animation (Allowed Minimal)
+========================= */
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.radio-group {
+display: flex;
+padding: 20px;
+gap: 50px;
+justify-content: center;
+}
+
+/* =========================
+   MOBILE RESPONSIVE STYLES
+========================= */
+
+/* Tablet and below (768px) */
+@media (max-width: 768px) {
+  .login-container {
+    padding: 16px;
+  }
+  
+  .login-card {
+    padding: 20px;
+    max-width: 100%;
+  }
+  
+  .login-header h2 {
+    font-size: 16px;
+  }
+  
+  .login-header p {
+    font-size: 12px;
+  }
+  
+  .form-group label {
+    font-size: 13px;
+  }
+  
+  .form-group input {
+    padding: 10px 12px;
+    font-size: 14px;
+  }
+  
+  .login-btn {
+    padding: 10px 16px;
+    font-size: 14px;
+  }
+  
+  .radio-group {
+    gap: 30px;
+    padding: 16px;
+  }
+}
+
+/* Mobile phones (480px and below) */
+@media (max-width: 480px) {
+  .login-container {
+    padding: 12px;
+    align-items: flex-start;
+    padding-top: 40px;
+  }
+  
+  .login-card {
+    padding: 16px;
+    border-radius: 8px;
+  }
+  
+  .login-header {
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+  }
+  
+  .login-header h2 {
+    font-size: 15px;
+  }
+  
+  .login-header p {
+    font-size: 11px;
+  }
+  
+  .form-group {
+    margin-bottom: 12px;
+  }
+  
+  .form-group label {
+    font-size: 12px;
+    margin-bottom: 6px;
+  }
+  
+  .form-group input {
+    padding: 12px;
+    font-size: 16px; /* Prevent zoom on iOS */
+  }
+  
+  .password-input-wrapper input {
+    padding-right: 44px;
+  }
+  
+  .toggle-password-btn {
+    right: 10px;
+    padding: 8px;
+  }
+  
+  .login-btn {
+    padding: 12px;
+    font-size: 15px;
+    min-height: 44px; /* Touch-friendly */
+  }
+  
+  .radio-group {
+    flex-direction: column;
+    gap: 12px;
+    padding: 12px;
+    align-items: flex-start;
+  }
+  
+  .login-footer {
+    padding-top: 10px;
+  }
+  
+  .login-footer p {
+    font-size: 12px;
+  }
+}
+
+/* Very small devices (320px) */
+@media (max-width: 360px) {
+  .login-card {
+    padding: 12px;
+  }
+  
+  .form-group input {
+    padding: 10px;
+  }
+}
+
+/* Landscape mobile optimization */
+@media (max-height: 500px) and (orientation: landscape) {
+  .login-container {
+    padding: 10px;
+    padding-top: 20px;
+  }
+  
+  .login-card {
+    padding: 12px;
+  }
+  
+  .login-header {
+    margin-bottom: 8px;
+  }
+  
+  .form-group {
+    margin-bottom: 8px;
+  }
+}

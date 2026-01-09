@@ -1,0 +1,288 @@
+.leave-request-view {
+  padding: 20px;
+}
+
+.leave-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+.leave-header h2 {
+  font-size: 24px;
+  color: #333;
+  margin: 0;
+}
+
+.btn-new-leave {
+  padding: 10px 20px;
+  background-color: #4CAF50;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  transition: background-color 0.3s;
+}
+
+.btn-new-leave:hover {
+  background-color: #45a049;
+}
+
+.leave-form-container {
+  background: white;
+  padding: 25px;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  margin-bottom: 30px;
+}
+
+.leave-form-container h3 {
+  margin-top: 0;
+  color: #333;
+  font-size: 20px;
+  margin-bottom: 20px;
+}
+
+.leave-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group label {
+  font-size: 14px;
+  font-weight: 500;
+  color: #555;
+  margin-bottom: 8px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  font-size: 14px;
+  font-family: inherit;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: #4CAF50;
+}
+
+.btn-submit {
+  padding: 12px 30px;
+  background-color: #2196F3;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 500;
+  align-self: flex-start;
+  transition: background-color 0.3s;
+}
+
+.btn-submit:hover {
+  background-color: #0b7dda;
+}
+
+.btn-submit:disabled {
+  background-color: #ccc;
+  cursor: not-allowed;
+}
+
+.leave-requests-list {
+  background: white;
+  padding: 25px;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.leave-requests-list h3 {
+  margin-top: 0;
+  color: #333;
+  font-size: 20px;
+  margin-bottom: 20px;
+}
+
+.leave-table-container {
+  overflow-x: auto;
+}
+
+.leave-table-container::-webkit-scrollbar {
+  height: 8px;
+}
+
+.leave-table-container::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 4px;
+}
+
+.leave-table-container::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 4px;
+}
+
+.leave-table-container::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
+.leave-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.leave-table thead {
+  background-color: #f5f5f5;
+}
+
+.leave-table th,
+.leave-table td {
+  padding: 12px;
+  text-align: left;
+  border-bottom: 1px solid #ddd;
+}
+
+.leave-table th {
+  font-weight: 600;
+  color: #555;
+  font-size: 14px;
+}
+
+.leave-table td {
+  font-size: 14px;
+  color: #666;
+}
+
+.leave-table tbody tr:hover {
+  background-color: #f9f9f9;
+}
+
+.status-badge {
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 500;
+  display: inline-block;
+}
+
+.status-pending {
+  background: #fef08a;
+  color: #854d0e;
+}
+
+.status-manager_approved,
+.status-manager-approved {
+  background: #dbeafe;
+  color: #2563eb;
+}
+
+.status-admin_approved,
+.status-approved {
+  background: #86efac;
+  color: #166534;
+}
+
+.status-rejected {
+  background: #fca5a5;
+  color: #991b1b;
+}
+
+.no-data {
+  text-align: center;
+  color: #999;
+  padding: 40px;
+  font-size: 16px;
+}
+
+@media (max-width: 768px) {
+  .leave-request-view {
+    padding: 10px;
+  }
+
+  .leave-header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .leave-header h2 {
+    font-size: 20px;
+  }
+
+  .btn-new-leave {
+    width: 100%;
+    padding: 12px;
+  }
+
+  .leave-form-container,
+  .leave-requests-list {
+    padding: 15px;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    font-size: 14px;
+    padding: 10px;
+  }
+
+  .btn-submit {
+    width: 100%;
+    padding: 12px;
+  }
+
+  .leave-table-container {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .leave-table {
+    min-width: 600px;
+  }
+
+  .leave-table th,
+  .leave-table td {
+    padding: 10px 8px;
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 768px) {
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .leave-table-container {
+    overflow-x: scroll;
+  }
+
+  .leave-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+  }
+}

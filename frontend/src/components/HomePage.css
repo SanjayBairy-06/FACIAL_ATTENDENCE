@@ -1,0 +1,616 @@
+/* =========================
+   Indian Govt / NIC Base (Compact)
+========================= */
+:root {
+  --gov-primary: #0b3c5d;   /* Navy Blue */
+  --gov-secondary: #1d70b8;
+  --gov-accent: #e87722;   /* Saffron */
+  --gov-bg: #f4f6f9;
+  --gov-border: #dcdcdc;
+  --gov-text: #212121;
+}
+
+/* Slightly smaller base font to help fit content */
+html {
+  font-size: 13px; /* reduced from 14px */
+  height: 100%;
+}
+
+/* Ensure full-height layout */
+body {
+  font-family: "Roboto", Arial, sans-serif;
+  line-height: 1.45; /* slightly denser */
+  color: var(--gov-text);
+  background: var(--gov-bg);
+  height: 100%;
+  margin: 0;
+}
+
+/* =========================
+   Layout
+========================= */
+.homepage {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.container {
+  max-width: 1200px;
+  margin: auto;
+  padding: 0 16px; /* slightly reduced */
+}
+
+/* =========================
+   Skip Link (Accessibility)
+========================= */
+.skip-link {
+  position: absolute;
+  top: -40px;
+  left: 0;
+  background: #000;
+  color: #fff;
+  padding: 8px 12px;
+  z-index: 1000;
+}
+
+.skip-link:focus {
+  top: 0;
+}
+
+/* =========================
+   Header (Compact)
+========================= */
+.homepage-header {
+  background: var(--gov-primary);
+  border-bottom: 4px solid var(--gov-accent);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  padding: 6px 0; /* reduced vertical padding */
+}
+
+.homepage-header .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 12px; /* reduced */
+}
+
+.logo h1 {
+  font-size: 18px; /* slightly smaller */
+  font-weight: 600;
+  color: #ffffff;
+  margin: 0;
+}
+
+/* Navigation */
+.main-nav {
+  display: flex;
+  gap: 16px;
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  padding-right: 15px;
+  gap: 6px;
+  font-size: 13px;
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.nav-link:hover {
+  text-decoration: underline;
+}
+
+.nav-link:focus {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
+/* =========================
+   Hero Section (Compact)
+========================= */
+.hero {
+  background: #ffffff;
+  padding: 20px 0; /* reduced from 40px */
+  border-bottom: 1px solid var(--gov-border);
+}
+
+.hero .container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px; /* reduced from 40px */
+}
+
+.hero-content h2 {
+  font-size: 20px; /* slightly smaller */
+  font-weight: 600;
+  color: var(--gov-primary);
+  margin-bottom: 8px;
+}
+
+.hero-content p {
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* =========================
+   Top Feature Grid (Compact)
+========================= */
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px; /* reduced from 20px */
+}
+
+.feature-card {
+  background: #f9fafb;
+  border: 1px solid var(--gov-border);
+  padding: 12px; /* reduced from 20px */
+  text-align: center;
+  text-decoration: none;
+  color: var(--gov-text);
+}
+
+.feature-card svg {
+  color: var(--gov-secondary);
+  margin-bottom: 8px;
+}
+
+.feature-card h3 {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.feature-card p {
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+/* Hover/Focus */
+.feature-card:hover {
+  background: #ffffff;
+  border-color: var(--gov-secondary);
+}
+
+.feature-card:focus {
+  outline: 2px solid var(--gov-secondary);
+  outline-offset: 2px;
+}
+
+/* =========================
+   Features Section (Compact)
+========================= */
+.features {
+  padding: 24px 0; /* reduced from 40px */
+}
+
+.features h2 {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--gov-primary);
+  margin-bottom: 12px;
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px; /* reduced from 20px */
+}
+
+.feature-item {
+  background: #ffffff;
+  border: 1px solid var(--gov-border);
+  padding: 12px; /* reduced */
+}
+
+.feature-icon {
+  color: var(--gov-secondary);
+  margin-bottom: 8px;
+}
+
+.feature-item h3 {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.feature-item p {
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+/* =========================
+   Login Section (Compact)
+========================= */
+.login-section {
+  background: #eef2f6;
+  padding: 24px 0; /* reduced from 40px */
+  border-top: 1px solid var(--gov-border);
+}
+
+.login-section h2 {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--gov-primary);
+  margin-bottom: 12px;
+}
+
+.login-options {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px; /* reduced from 20px */
+}
+
+.login-card {
+  background: #ffffff;
+  border: 1px solid var(--gov-border);
+  padding: 12px; /* reduced from 20px */
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease;
+  width: 100%;
+  /* max-width: 500px; */
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.login-card:hover {
+  transform: translateY(-5px);
+}
+
+.login-icon {
+  color: var(--gov-secondary);
+  margin-bottom: 8px;
+}
+
+.login-card h3 {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.login-card p {
+  font-size: 12px;
+  line-height: 1.4;
+  margin-bottom: 10px;
+}
+
+/* Buttons (Govt Style) */
+.btn {
+  display: inline-block;
+  padding: 6px 12px; /* slightly reduced */
+  font-size: 13px;
+  border: 1px solid var(--gov-secondary);
+  background: var(--gov-secondary);
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.btn:hover,
+.btn:focus {
+  background: #155a99;
+}
+
+/* =========================
+   Footer (Compact)
+========================= */
+.homepage-footer {
+  background: var(--gov-primary);
+  color: #ffffff;
+  text-align: center;
+  padding: 12px 0; /* reduced from 20px */
+  font-size: 13px;
+}
+
+/* =========================
+   Accessibility
+========================= */
+a:focus {
+  outline: 2px solid var(--gov-secondary);
+  outline-offset: 2px;
+}
+
+/* =========================
+   Responsive tweaks
+   - Stack earlier and reduce grid columns to save vertical space
+========================= */
+@media (max-width: 1100px) {
+  .hero .container {
+    grid-template-columns: 1fr; /* stack hero earlier */
+  }
+
+  .feature-grid,
+  .features-grid,
+  .login-options {
+    grid-template-columns: repeat(2, 1fr); /* two columns to reduce height */
+    gap: 12px;
+  }
+}
+
+@media (max-width: 768px) {
+  .homepage-header .container {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .hero .container,
+  .feature-grid,
+  .features-grid,
+  .login-options {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  /* Tighter spacing on mobile */
+  .hero { padding: 14px 0; }
+  .features { padding: 16px 0; }
+  .login-section { padding: 16px 0; }
+}
+
+/* =========================
+   Print (Govt Requirement)
+========================= */
+@media print {
+  header,
+  nav,
+  .btn {
+    display: none;
+  }
+
+  body {
+    background: #ffffff;
+    color: #000000;
+  }
+}
+/* =========================
+   Login Tabs (Admin / Employee / Manager)
+========================= */
+
+.login-tabs {
+  display: flex;
+  gap: 18px;                 /* 🔥 space between buttons */
+  margin-bottom: 20px;
+}
+
+/* Tab buttons */
+.login-tabs button {
+  padding: 7px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  border: 1px solid #0b5ed7;
+  background-color: #0b3c5d;
+  color: white;
+  cursor: pointer;
+  border-radius: 4px;
+  min-width: 90px;
+  text-align: center;
+  transition: all 0.2s ease-in-out;
+}
+
+/* Hover */
+.login-tabs button:hover {
+  background-color: #0b3c5d;
+}
+
+/* Active tab */
+.login-tabs button.active {
+  background-color: #0b5ed7;
+  color: #ffffff;
+  border-color: #0b5ed7;
+}
+
+/* Optional: disabled state */
+.login-tabs button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* =========================
+   MOBILE RESPONSIVE STYLES
+========================= */
+
+/* Tablet (768px and below) */
+@media (max-width: 768px) {
+  .homepage-header .container {
+    flex-direction: column;
+    gap: 12px;
+    padding: 12px;
+  }
+  
+  .logo h1 {
+    font-size: 16px;
+    text-align: center;
+  }
+  
+  .main-nav {
+    flex-direction: column;
+    width: 100%;
+    gap: 8px;
+  }
+  
+  .nav-link {
+    justify-content: center;
+    padding: 10px;
+    width: 100%;
+  }
+  
+  .hero-section {
+    padding: 40px 20px;
+  }
+  
+  .hero-content h2 {
+    font-size: 24px;
+  }
+  
+  .hero-content p {
+    font-size: 14px;
+  }
+  
+  .features-section {
+    padding: 40px 20px;
+  }
+  
+  .features-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  
+  .feature-card {
+    padding: 20px;
+  }
+  
+  .login-section {
+    padding: 40px 20px;
+  }
+  
+  .login-card {
+    padding: 24px;
+  }
+  
+  .login-tabs {
+    flex-direction: column;
+    gap: 10px;
+  }
+  
+  .login-tabs button {
+    width: 100%;
+    min-width: unset;
+  }
+  
+  .footer-content {
+    flex-direction: column;
+    gap: 20px;
+    text-align: center;
+  }
+  
+  .footer-section {
+    width: 100%;
+  }
+}
+
+/* Mobile phones (480px and below) */
+@media (max-width: 480px) {
+  html {
+    font-size: 12px;
+  }
+  
+  .homepage-header .container {
+    padding: 10px;
+  }
+  
+  .logo h1 {
+    font-size: 14px;
+  }
+  
+  .main-nav {
+    gap: 6px;
+  }
+  
+  .nav-link {
+    padding: 8px;
+    font-size: 12px;
+  }
+  
+  .hero-section {
+    padding: 30px 16px;
+  }
+  
+  .hero-content h2 {
+    font-size: 20px;
+    margin-bottom: 12px;
+  }
+  
+  .hero-content p {
+    font-size: 13px;
+  }
+  
+  .cta-btn {
+    padding: 10px 20px;
+    font-size: 14px;
+  }
+  
+  .features-section {
+    padding: 30px 16px;
+  }
+  
+  .features-section h3 {
+    font-size: 18px;
+  }
+  
+  .feature-card {
+    padding: 16px;
+  }
+  
+  .feature-card h4 {
+    font-size: 15px;
+  }
+  
+  .feature-card p {
+    font-size: 12px;
+  }
+  
+  .login-section {
+    padding: 30px 16px;
+  }
+  
+  .login-card {
+    padding: 20px;
+  }
+  
+  .login-card h3 {
+    font-size: 16px;
+  }
+  
+  .login-tabs button {
+    padding: 10px 12px;
+    font-size: 13px;
+  }
+  
+  .homepage-footer {
+    padding: 30px 16px 20px;
+  }
+  
+  .footer-section h4 {
+    font-size: 14px;
+  }
+  
+  .footer-section p,
+  .footer-section li {
+    font-size: 12px;
+  }
+}
+
+/* Very small devices (360px and below) */
+@media (max-width: 360px) {
+  html {
+    font-size: 11px;
+  }
+  
+  .login-card {
+    padding: 16px;
+  }
+  
+  .feature-card {
+    padding: 12px;
+  }
+}
+
+/* Landscape orientation */
+@media (max-height: 500px) and (orientation: landscape) {
+  .hero-section {
+    padding: 20px 16px;
+  }
+  
+  .features-section {
+    padding: 30px 16px;
+  }
+  
+  .login-section {
+    padding: 30px 16px;
+  }
+}

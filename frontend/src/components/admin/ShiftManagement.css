@@ -1,0 +1,596 @@
+/* =====================================================
+   GOVT COLOR SYSTEM
+===================================================== */
+:root {
+  --gov-primary: #0b3c5d;
+  --gov-secondary: #1d70b8;
+  --gov-bg: #eef2f6;
+  --gov-white: #ffffff;
+  --gov-border: #cfd8dc;
+  --gov-text: #1a1a1a;
+
+  --gov-green: #2e7d32;
+  --gov-green-bg: #e8f5e9;
+
+  --gov-red: #c62828;
+  --gov-red-bg: #fdecea;
+}
+
+/* =====================================================
+   PAGE LAYOUT
+===================================================== */
+.shift-management {
+  padding: 20px;
+  width: 100%;
+  background: var(--gov-bg);
+  box-sizing: border-box;
+}
+
+/* =====================================================
+   HEADER
+===================================================== */
+.shift-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.shift-header h2 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--gov-primary);
+}
+
+/* =====================================================
+   ADD SHIFT BUTTON (GOVT SAFE)
+===================================================== */
+.add-shift-btn {
+  background: #003366;
+  color: #fff;
+  border: none;
+  padding: 8px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.add-shift-btn:hover {
+  background: #003366;
+}
+
+/* =====================================================
+   TABLE CONTAINER
+===================================================== */
+/* =========================
+   Shift Table Container
+========================= */
+.shift-table-container {
+  background: #ffffff;
+  border: 1px solid var(--gov-border);
+  padding: 8px;              /* reduced padding */
+  overflow-x: auto;
+}
+
+/* =========================
+   Shift Table
+========================= */
+.shift-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  background: #ffffff;
+}
+
+/* =========================
+   Table Header
+========================= */
+.shift-table th {
+  padding: 8px 10px;
+  background: #e9eef4;
+  color: #0b3c5d;
+  font-weight: 600;
+  text-align: left;
+  border: 1px solid var(--gov-border);
+  white-space: nowrap;
+}
+
+/* =========================
+   Table Cells (COMPACT)
+========================= */
+.shift-table td {
+  padding: 6px 8px;          /* reduced height */
+  border: 1px solid var(--gov-border);
+  vertical-align: middle;
+  background: #ffffff;
+  color: #212121;
+}
+
+/* Zebra rows (subtle govt style) */
+.shift-table tbody tr:nth-child(even) td {
+  background: #fafbfc;
+}
+
+/* =========================
+   Actions Column
+========================= */
+.shift-table td:last-child {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;                 /* side-by-side spacing */
+}
+
+/* =========================
+   Action Buttons
+========================= */
+.shift-table button {
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 1px solid var(--gov-border);
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+/* Edit Button */
+.shift-table .btn-edit {
+  color: #1d70b8;
+}
+
+.shift-table .btn-edit:hover {
+  background: #e8f0fa;
+  border-color: #1d70b8;
+}
+
+/* Delete Button */
+.shift-table .btn-delete {
+  color: #b00020;
+}
+
+.shift-table .btn-delete:hover {
+  background: #fdeaea;
+  border-color: #b00020;
+}
+
+/* =========================
+   Accessibility
+========================= */
+.shift-table button:focus {
+  outline: 2px solid var(--gov-secondary);
+  outline-offset: 2px;
+}
+
+/* =====================================================
+   TABLE (NIC / PSU STYLE)
+===================================================== */
+.shift-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 700px;
+  font-size: 13px;
+}
+
+.shift-table th,
+.shift-table td {
+  padding: 10px 12px;
+  border: 1px solid var(--gov-border);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.shift-table th {
+  background: #e2e8f0;
+  color: var(--gov-primary);
+  font-weight: 700;
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+
+.shift-table tbody tr:nth-child(even) {
+  background: #f8fafc;
+}
+
+/* =====================================================
+   ACTION BUTTONS
+===================================================== */
+.icon-btn {
+  background: #ffffff;
+  color: black;
+  border: 1px solid var(--gov-border);
+  padding: 6px 8px;
+  cursor: pointer;
+  margin-right: 4px;
+  font-size: 13px;
+}
+
+.icon-btn:hover {
+  background: #eef2f6;
+}
+
+.icon-btn .btn-text {
+  display: none;
+}
+
+/* =====================================================
+   MODAL OVERLAY
+===================================================== */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+/* =====================================================
+   MODAL
+===================================================== */
+.shift-modal {
+  background: var(--gov-white);
+  border: 2px solid var(--gov-border);
+  width: 95%;
+  max-width: 600px;
+}
+
+.modal-header {
+  background: var(--gov-primary);
+  color: #fff;
+  padding: 12px 16px;
+  font-size: 18px;
+  font-weight: 600;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.close-btn {
+  background: transparent;
+  border: none;
+  color: #fff;
+  font-size: 26px;
+  cursor: pointer;
+}
+
+/* =====================================================
+   MODAL FORM
+===================================================== */
+.modal-form {
+  padding: 16px;
+}
+
+.form-row {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.form-group {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group label {
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: var(--gov-text);
+}
+
+.form-group input[type="text"],
+.form-group input[type="time"] {
+  padding: 8px 10px;
+  border: 1px solid var(--gov-border);
+  font-size: 14px;
+}
+
+.form-group input:focus {
+  outline: none;
+  border-color: var(--gov-secondary);
+}
+
+/* =====================================================
+   MODAL ACTIONS
+===================================================== */
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 14px 16px;
+  border-top: 2px solid var(--gov-border);
+  background: #f8fafc;
+}
+
+.close-btn-modal {
+  background: var(--gov-red-bg);
+  color: var(--gov-red);
+  border: 2px solid var(--gov-red);
+  padding: 6px 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.close-btn-modal:hover {
+  background: var(--gov-red);
+  color: #fff;
+}
+
+.save-btn-modal {
+  background: var(--gov-green);
+  color: #fff;
+  border: none;
+  padding: 6px 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.save-btn-modal:hover {
+  background: #1b5e20;
+}
+
+/* =====================================================
+   MOBILE RESPONSIVE
+===================================================== */
+@media (max-width: 768px) {
+  .shift-management {
+    padding: 10px;
+  }
+
+  .shift-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .shift-header h2 {
+    font-size: 18px;
+  }
+
+  .add-shift-btn {
+    width: 100%;
+    text-align: center;
+    justify-content: center;
+    padding: 12px;
+  }
+
+  .form-row {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .form-group {
+    width: 100%;
+  }
+
+  .form-group label {
+    font-size: 14px;
+  }
+
+  .form-group input {
+    font-size: 14px;
+    padding: 10px;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  /* Responsive table container */
+  .shift-table-container {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: 0;
+  }
+
+  .shift-table {
+    font-size: 12px;
+  }
+
+  .shift-table th,
+  .shift-table td {
+    padding: 8px;
+  }
+
+  /* Modal responsive */
+  .shift-modal {
+    width: 95vw;
+    max-width: 95vw;
+    margin: 10px;
+    max-height: 90vh;
+    overflow-y: auto;
+  }
+
+  .modal-form {
+    padding: 15px;
+  }
+
+  .modal-actions {
+    padding: 12px 15px;
+    gap: 10px;
+    flex-direction: column;
+  }
+
+  .modal-actions button {
+    width: 100%;
+    padding: 12px;
+    font-size: 14px;
+  }
+}
+
+/* =====================================================
+   MOBILE CARD VIEW (GOVT SAFE)
+===================================================== */
+@media (max-width: 480px) {
+  .shift-management {
+    padding: 0;
+    margin: 0;
+    overflow-x: hidden;
+    width: 100%;
+  }
+
+  .shift-header {
+    margin-bottom: 10px;
+    padding: 8px;
+  }
+
+  .shift-header h2 {
+    font-size: 18px;
+  }
+
+  .add-shift-btn {
+    font-size: 13px;
+    padding: 10px;
+    width: 100%;
+  }
+
+  .shift-table-container {
+    padding: 0;
+    margin: 0;
+    background: transparent;
+    border: none;
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .shift-table-container::-webkit-scrollbar {
+    height: 8px;
+  }
+
+  .shift-table-container::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 4px;
+  }
+
+  .shift-table-container::-webkit-scrollbar-thumb {
+    background: #888;
+    border-radius: 4px;
+  }
+
+  .shift-table-container::-webkit-scrollbar-thumb:hover {
+    background: #555;
+  }
+
+  .shift-table {
+    display: block;
+    width: 100%;
+  }
+
+  .shift-table thead {
+    display: none;
+  }
+
+  .shift-table tbody {
+    display: block;
+    width: 100%;
+  }
+
+  .shift-table tbody tr {
+    display: block;
+    border: 1px solid var(--gov-border);
+    margin: 0 0 10px 0;
+    padding: 12px;
+    background: #fff;
+    width: 100%;
+    box-sizing: border-box;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  }
+
+  .shift-table td {
+    display: block;
+    padding: 8px 0;
+    border: none;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #333;
+  }
+
+  .shift-table td::before {
+    content: attr(data-label) ": ";
+    font-weight: 600;
+    color: var(--gov-primary);
+    display: inline-block;
+    margin-right: 8px;
+  }
+
+  .shift-table td:last-child {
+    display: flex !important;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 12px;
+    margin-top: 0;
+    padding-top: 0;
+    border-top: none;
+    background: transparent;
+    padding: 0;
+    margin-left: 0;
+    margin-right: 0;
+    margin-bottom: 0;
+  }
+
+  .shift-table td:last-child::before {
+    display: none !important;
+  }
+
+  .shift-table .icon-btn {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    padding: 10px !important;
+    min-width: 44px !important;
+    width: 44px !important;
+    height: 44px !important;
+    border: 1px solid #ccc !important;
+    background: #ffffff !important;
+    border-radius: 4px !important;
+    cursor: pointer;
+    box-shadow: none !important;
+    font-size: 14px !important;
+    font-weight: 400 !important;
+  }
+
+  .shift-table .icon-btn:first-child {
+    color: #333 !important;
+    border-color: #ccc !important;
+  }
+
+  .shift-table .icon-btn:first-child:active {
+    background: #f5f5f5 !important;
+  }
+
+  .shift-table .icon-btn:last-child {
+    color: #333 !important;
+    border-color: #ccc !important;
+  }
+
+  .shift-table .icon-btn:last-child:active {
+    background: #f5f5f5 !important;
+  }
+
+  .shift-table .icon-btn svg {
+    width: 20px !important;
+    height: 20px !important;
+    display: block !important;
+  }
+
+  .shift-table .icon-btn .btn-text {
+    display: none !important;
+  }
+}
+
+/* =====================================================
+   LOADING
+===================================================== */
+.loading-spinner {
+  text-align: center;
+  padding: 30px;
+  font-size: 14px;
+  color: #555;
+}

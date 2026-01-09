@@ -1,0 +1,410 @@
+/* ===========================
+   ATTENDANCE REPORT – GOVT UI
+=========================== */
+
+.attendance-report {
+  padding: 20px;
+  max-width: 1600px;
+  margin: 0 auto;
+  background: #f5f7fa;
+}
+
+/* ---------- Page Header ---------- */
+.page-header {
+  margin-bottom: 25px;
+}
+
+.page-header h2 {
+  color: #0b3c5d;
+  font-size: 26px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ---------- Filters Section ---------- */
+.report-filters {
+  background: #ffffff;
+  padding: 25px;
+  border-radius: 8px;
+  border: 1px solid #dce3ea;
+  margin-bottom: 30px;
+}
+
+.filter-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.filter-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.filter-group label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #2f3d4a;
+  margin-bottom: 6px;
+}
+
+.filter-select,
+.filter-input {
+  padding: 10px 12px;
+  border: 1px solid #cfd6dd;
+  border-radius: 5px;
+  font-size: 14px;
+  color: #2f3d4a;
+  background: #ffffff;
+}
+
+.filter-select:focus,
+.filter-input:focus {
+  outline: none;
+  border-color: #0b5ed7;
+  box-shadow: 0 0 0 2px rgba(11, 94, 215, 0.15);
+}
+
+/* ---------- Action Buttons ---------- */
+.action-buttons {
+  display: flex;
+  gap: 15px;
+  margin-top: 20px;
+  flex-wrap: wrap;
+}
+
+/* Show Report – Primary */
+.btn-show-report {
+  background: #0b3c5d;              
+  color: white;
+  border: none;
+  height: 35px;                    
+  padding: 0 26px;                  
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+
+  display: inline-flex;             /* KEY FIX */
+  align-items: center;              /* vertical center */
+  justify-content: center;
+  gap: 8px;                         /* icon spacing */
+}
+
+.btn-show-report:hover {
+  background: #555d62;
+}
+
+/* Download – Secondary */
+.btn-download {
+  background: #1b5e20;
+  color: #ffffff;
+  padding: 12px 26px;
+  border: none;
+  border-radius: 6px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-download:hover {
+  background: #144d18;
+}
+
+/* Clear – Destructive */
+.btn-clear {
+  background: white;             
+  color: black;
+  border: 2px solid black;
+  /* border-radius: 6px; */
+  height: 35px;                     
+  padding: 0 26px;                  
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+
+  display: inline-flex;             
+  align-items: center;            
+  justify-content: center;
+  gap: 8px;                        
+}
+
+.btn-clear:hover {
+  background:#d9dadb;
+  color: black;
+}
+
+
+/* ---------- Loading ---------- */
+.loading-spinner {
+  text-align: center;
+  padding: 40px;
+  font-size: 16px;
+  color: #6c757d;
+}
+
+/* ---------- Report Header ---------- */
+.report-display {
+  background: #ffffff;
+  padding: 25px;
+  border-radius: 8px;
+  border: 1px solid #dce3ea;
+}
+
+.report-header-info {
+  background: #0b3c5d;
+  color: #ffffff;
+  border-radius: 8px;
+  padding: 18px 24px;
+  margin-bottom: 25px;
+}
+
+.report-header-info h3 {
+  margin: 0 0 12px 0;
+  font-size: 20px;
+  font-weight: 600;
+  text-align: center;
+  color: #ffffff;
+}
+
+.report-meta {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 14px;
+  color: #e3eef6;
+}
+
+.report-meta strong {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+/* ---------- Status Badge ---------- */
+.status-badge {
+  background: #e9ecef;
+  color: #2f3d4a;
+  padding: 6px 14px;
+  border-radius: 16px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* ---------- Tables ---------- */
+.monthly-report-table,
+.daily-report-table {
+  overflow-x: auto;
+  margin-top: 20px;
+}
+
+.monthly-report-table table,
+.daily-report-table table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 1000px;
+}
+
+.monthly-report-table th,
+.daily-report-table th {
+  background: #f1f4f7;
+  color: #2f3d4a;
+  font-weight: 600;
+  font-size: 13px;
+  padding: 10px;
+  border: 1px solid #dee2e6;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.monthly-report-table td,
+.daily-report-table td {
+  padding: 10px;
+  border: 1px solid #dee2e6;
+  font-size: 13px;
+  color: #333;
+  text-align: center;
+}
+
+.monthly-report-table td:nth-child(1),
+.monthly-report-table td:nth-child(2),
+.monthly-report-table td:nth-child(3),
+.monthly-report-table td:nth-child(4) {
+  text-align: left;
+  font-weight: 500;
+}
+
+/* ---------- Attendance Status Colors ---------- */
+.status-p,
+.status-a {
+  background: #e6f4ea;
+  color: #1e7e34;
+  font-weight: 600;
+}
+
+.status-absent,
+.status-l {
+  background: #fbe9e7;
+  color: #b71c1c;
+  font-weight: 600;
+}
+
+.status-h {
+  background: #e3f2fd;
+  color: #0d47a1;
+  font-weight: 600;
+}
+
+.status-wo {
+  background: #fff8e1;
+  color: #e65100;
+  font-weight: 600;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1200px) {
+  .filter-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  /* Responsive header */
+  .page-header h2 {
+    font-size: 20px;
+  }
+
+  /* Responsive filters */
+  .report-filters {
+    padding: 16px;
+  }
+
+  .filter-row {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .filter-group label {
+    font-size: 13px;
+  }
+
+  .filter-select,
+  .filter-input {
+    padding: 10px;
+    font-size: 14px;
+  }
+
+  /* Action buttons mobile */
+  .action-buttons {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .btn-show-report,
+  .btn-download,
+  .btn-clear {
+    width: 100%;
+    justify-content: center;
+    padding: 12px;
+    font-size: 14px;
+  }
+
+  /* Report meta info */
+  .report-meta {
+    flex-direction: column;
+    gap: 8px;
+    font-size: 13px;
+  }
+
+  /* Responsive table */
+  .report-table-container {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .report-table-container::-webkit-scrollbar {
+    height: 8px;
+  }
+
+  .report-table-container::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 4px;
+  }
+
+  .report-table-container::-webkit-scrollbar-thumb {
+    background: #888;
+    border-radius: 4px;
+  }
+
+  .report-table-container::-webkit-scrollbar-thumb:hover {
+    background: #555;
+  }
+
+  .report-table {
+    font-size: 12px;
+  }
+
+  .report-table th,
+  .report-table td {
+    padding: 10px 8px;
+    white-space: nowrap;
+  }
+
+  /* Stats cards if any */
+  .stats-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .attendance-report {
+    padding: 12px;
+  }
+
+  .page-header h2 {
+    font-size: 18px;
+  }
+
+  .report-filters {
+    padding: 12px;
+  }
+
+  .filter-row {
+    gap: 10px;
+  }
+
+  .filter-select,
+  .filter-input {
+    font-size: 13px;
+  }
+
+  .action-buttons {
+    gap: 8px;
+  }
+
+  .btn-show-report,
+  .btn-download,
+  .btn-clear {
+    padding: 10px;
+    font-size: 13px;
+  }
+
+  /* Compact table */
+  .report-table {
+    font-size: 11px;
+  }
+
+  .report-table th,
+  .report-table td {
+    padding: 8px 4px;
+  }
+
+  /* Single column stats */
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+}
+

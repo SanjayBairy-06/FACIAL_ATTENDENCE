@@ -1,0 +1,248 @@
+/* ==============================
+   HOLIDAYS VIEW (EMPLOYEE DASHBOARD)
+   ============================== */
+
+.holidays-view {
+  width: 100%;
+}
+
+/* Header */
+.holidays-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.holidays-header h3 {
+  font-size: 20px;
+  font-weight: 600;
+  color: #2c3e50;
+}
+
+/* Month / Year selectors */
+.date-selectors {
+  display: flex;
+  gap: 10px;
+}
+
+.month-select,
+.year-select {
+  padding: 6px 10px;
+  font-size: 13px;
+  border-radius: 6px;
+  border: 1px solid #dcdcdc;
+  background: #fff;
+  cursor: pointer;
+}
+
+.month-select:focus,
+.year-select:focus {
+  outline: none;
+  border-color: #0b5ed7;
+}
+
+/* ==============================
+   HOLIDAYS GRID (4 PER ROW)
+   ============================== */
+
+.holidays-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-bottom: 25px;
+}
+
+/* Holiday Card */
+.holiday-card {
+  background: #ffffff;
+  border-radius: 8px;
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.08);
+  border-left: 3px solid #adb5bd;
+  transition: transform 0.2s ease;
+}
+
+.holiday-card:hover {
+  transform: translateY(-2px);
+}
+
+/* Status borders */
+.holiday-card.today {
+  border-left-color: #dc3545;
+  background: #fff5f5;
+}
+
+.holiday-card.upcoming {
+  border-left-color: #0d6efd;
+}
+
+.holiday-card.past {
+  border-left-color: #6c757d;
+  opacity: 0.85;
+}
+
+/* Icon */
+.holiday-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #e9ecef;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #0d6efd;
+  flex-shrink: 0;
+}
+
+.holiday-card.today .holiday-icon {
+  background: #dc3545;
+  color: #fff;
+}
+
+.holiday-card.upcoming .holiday-icon {
+  background: #0d6efd;
+  color: #fff;
+}
+
+.holiday-card.past .holiday-icon {
+  background: #6c757d;
+  color: #fff;
+}
+
+/* Info */
+.holiday-info h4 {
+  margin: 0 0 4px 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: #2c3e50;
+}
+
+.holiday-date {
+  font-size: 12px;
+  color: #6c757d;
+  margin: 0;
+}
+
+/* Today badge */
+.today-badge {
+  display: inline-block;
+  margin-top: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 10px;
+  background: #dc3545;
+  color: #fff;
+}
+
+/* ==============================
+   SUMMARY SECTION
+   ============================== */
+
+.holidays-summary {
+  background: #ffffff;
+  padding: 18px;
+  border-radius: 8px;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.08);
+}
+
+.holidays-summary h4 {
+  margin: 0 0 15px 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: #2c3e50;
+}
+
+.summary-stats {
+  display: flex;
+  gap: 30px;
+}
+
+.summary-item {
+  text-align: center;
+}
+
+.summary-item .count {
+  display: block;
+  font-size: 22px;
+  font-weight: 700;
+  color: #0d6efd;
+}
+
+.summary-item .label {
+  font-size: 13px;
+  color: #6c757d;
+}
+
+/* ==============================
+   NO DATA
+   ============================== */
+
+.no-data {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 40px;
+  color: #6c757d;
+}
+
+.no-data p {
+  margin-top: 8px;
+  font-size: 14px;
+}
+
+/* ==============================
+   RESPONSIVE
+   ============================== */
+
+/* Large tablets */
+@media (max-width: 1200px) {
+  .holidays-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Tablets */
+@media (max-width: 900px) {
+  .holidays-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .summary-stats {
+    gap: 20px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  .holidays-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .date-selectors {
+    width: 100%;
+  }
+
+  .month-select,
+  .year-select {
+    width: 100%;
+  }
+
+  .holidays-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .summary-stats {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .summary-item {
+    text-align: left;
+  }
+}

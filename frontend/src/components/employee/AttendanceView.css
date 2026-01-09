@@ -1,0 +1,254 @@
+/* ================================
+   ATTENDANCE VIEW – NIC GOVT STYLE
+   ================================ */
+
+.attendance-view {
+  width: 100%;
+  background: #f4f6f8;
+}
+
+/* ---------- Header ---------- */
+.attendance-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.attendance-header h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: #1f2d3d;
+}
+
+/* Filters */
+.date-filters {
+  display: flex;
+  gap: 8px;
+}
+
+.date-filters select {
+  padding: 6px 10px;
+  font-size: 13px;
+  border: 1px solid #cfd4da;
+  border-radius: 4px;
+  background: #ffffff;
+  cursor: pointer;
+}
+
+.date-filters select:focus {
+  outline: none;
+  border-color: #003366;
+  box-shadow: 0 0 0 1px rgba(0,51,102,0.25);
+}
+
+/* ---------- Stats Cards ---------- */
+.attendance-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.stat-card {
+  background: #ffffff;
+  border: 1px solid #dde3ea;
+  border-radius: 4px;
+  padding: 10px 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.stat-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 4px;
+  background: #003366;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.stat-card.present .stat-icon {
+  background: #2e7d32;
+}
+
+.stat-card.absent .stat-icon {
+  background: #c62828;
+}
+
+.stat-card.late .stat-icon {
+  background: #ef6c00;
+}
+
+.stat-info h4 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: #1f2d3d;
+}
+
+.stat-info p {
+  margin: 0;
+  font-size: 12px;
+  color: #5f6c7b;
+}
+
+/* ---------- Table ---------- */
+.attendance-table-container {
+  width: 100%;
+  overflow-x: auto;
+  background: #ffffff;
+  border: 1px solid #dde3ea;
+  border-radius: 4px;
+}
+
+.attendance-table-container::-webkit-scrollbar {
+  height: 8px;
+}
+
+.attendance-table-container::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 4px;
+}
+
+.attendance-table-container::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 4px;
+}
+
+.attendance-table-container::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
+.attendance-table {
+  min-width: 900px;
+}
+
+.attendance-table table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.attendance-table th {
+  background: #f1f4f8;
+  color: #1f2d3d;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 8px;
+  border-bottom: 1px solid #dde3ea;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.attendance-table td {
+  font-size: 13px;
+  padding: 7px 8px;
+  border-bottom: 1px solid #eef1f5;
+  color: #2c3e50;
+  white-space: nowrap;
+}
+
+/* ---------- Status Cell ---------- */
+.status-cell {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.status-icon.present {
+  color: #2e7d32;
+}
+
+.status-icon.absent {
+  color: #c62828;
+}
+
+.status-icon.late {
+  color: #ef6c00;
+}
+
+.status {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.status.present {
+  color: #2e7d32;
+}
+
+.status.absent {
+  color: #c62828;
+}
+
+/* ---------- Time Status ---------- */
+.time-status {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 2px 6px;
+  border-radius: 3px;
+}
+
+.time-status.on_time {
+  background: #e8f5e9;
+  color: #2e7d32;
+}
+
+.time-status.late {
+  background: #fff3e0;
+  color: #ef6c00;
+}
+
+/* ---------- No Data ---------- */
+.no-data {
+  text-align: center;
+  padding: 30px;
+  color: #6b7280;
+}
+
+.no-data p {
+  margin-top: 6px;
+  font-size: 13px;
+}
+
+/* ---------- Loading ---------- */
+.loading-spinner {
+  text-align: center;
+  padding: 30px;
+  font-size: 14px;
+  color: #6b7280;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1024px) {
+  .attendance-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .attendance-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .date-filters {
+    width: 100%;
+  }
+
+  .date-filters select {
+    width: 100%;
+  }
+
+  .attendance-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .attendance-table {
+    min-width: 800px;
+  }
+}

@@ -1,0 +1,573 @@
+/* =====================================
+   NIC / GOVERNMENT HRMS – GLOBAL STYLES
+   ===================================== */
+
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Base */
+body {
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  background: #eef2f6;           /* NIC light grey */
+  color: #1f2d3d;                /* govt dark text */
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.App {
+  min-height: 100vh;
+}
+
+/* =====================================
+   SCROLLBAR (SUBTLE, GOVT SAFE)
+   ===================================== */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #e6ebf1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #b0bcc9;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #9aa7b5;
+}
+
+/* =====================================
+   BUTTONS – NIC STYLE
+   ===================================== */
+.btn {
+  background-color: #0b3c5d;
+  color: white;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border: 1px solid transparent;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  /* background: transt; */
+  transition: background 0.2s ease, border 0.2s ease;
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Primary (NIC Blue) */
+.btn-primary {
+  background: #083b66;
+  color: #ffffff;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: #062f52;
+}
+
+/* Secondary */
+.btn-secondary {
+  background: #6c757d;
+  color: #ffffff;
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: #5a6268;
+}
+
+/* Success */
+.btn-success {
+  background: #1e7e34;
+  color: #ffffff;
+}
+
+.btn-success:hover:not(:disabled) {
+  background: #19692c;
+}
+
+/* Danger */
+.btn-danger {
+  background: #b02a37;
+  color: #ffffff;
+}
+
+.btn-danger:hover:not(:disabled) {
+  background: #8c1f2a;
+}
+
+/* Warning */
+.btn-warning {
+  background: #d39e00;
+  color: #1f2d3d;
+}
+
+.btn-warning:hover:not(:disabled) {
+  background: #b38600;
+}
+
+/* =====================================
+   FORMS – GOVERNMENT STYLE
+   ===================================== */
+.form-group {
+  margin-bottom: 16px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #1f2d3d;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  /* padding: 8px 30px; */
+  border-radius: 4px;
+  border: 1px solid #cfd6df;
+  font-size: 14px;
+  background: #ffffff;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: #083b66;
+  box-shadow: 0 0 0 2px rgba(8, 59, 102, 0.1);
+}
+
+/* =====================================
+   TABLES – NIC HRMS LOOK
+   ===================================== */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #ffffff;
+}
+
+th,
+td {
+  padding: 10px 12px;
+  border-bottom: 1px solid #dee2e6;
+  font-size: 13px;
+}
+
+th {
+  background: #f1f4f8;
+  color: #1f2d3d;
+  font-weight: 600;
+}
+
+tr:hover td {
+  background: #f9fbfd;
+}
+
+/* =====================================
+   CARDS – FLAT GOVT STYLE
+   ===================================== */
+.card {
+  background: #ffffff;
+  border: 1px solid #dbe1e8;
+  border-radius: 6px;
+}
+
+.card-header {
+  padding: 14px 16px;
+  background: #f1f4f8;
+  border-bottom: 1px solid #dbe1e8;
+  font-weight: 600;
+}
+
+.card-body {
+  padding: 16px;
+}
+
+/* =====================================
+   UTILITIES
+   ===================================== */
+.text-center { text-align: center; }
+.text-left { text-align: left; }
+.text-right { text-align: right; }
+
+.mt-1 { margin-top: 8px; }
+.mt-2 { margin-top: 16px; }
+.mt-3 { margin-top: 24px; }
+
+.mb-1 { margin-bottom: 8px; }
+.mb-2 { margin-bottom: 16px; }
+.mb-3 { margin-bottom: 24px; }
+
+.p-1 { padding: 8px; }
+.p-2 { padding: 16px; }
+.p-3 { padding: 24px; }
+
+.d-flex { display: flex; }
+.align-items-center { align-items: center; }
+.justify-content-between { justify-content: space-between; }
+.justify-content-center { justify-content: center; }
+
+.gap-1 { gap: 8px; }
+.gap-2 { gap: 16px; }
+.gap-3 { gap: 24px; }
+
+/* =====================================
+   TOAST NOTIFICATIONS - ENHANCED VISIBILITY
+   ===================================== */
+
+/* Toast Container */
+.Toastify__toast-container {
+  width: 400px !important;
+  max-width: 90vw;
+  z-index: 9999 !important;
+  padding: 16px;
+}
+
+/* Base Toast Styling */
+.Toastify__toast {
+  border-radius: 12px !important;
+  font-size: 15px !important;
+  font-weight: 500 !important;
+  padding: 18px 20px !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25), 
+              0 4px 8px rgba(0, 0, 0, 0.15) !important;
+  min-height: 70px !important;
+  font-family: "Segoe UI", Roboto, Arial, sans-serif !important;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+/* Toast Body */
+.Toastify__toast-body {
+  padding: 0 !important;
+  line-height: 1.6 !important;
+  font-size: 15px !important;
+  font-weight: 500 !important;
+}
+
+/* Success Toast */
+.Toastify__toast--success { 
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%) !important;
+  color: #ffffff !important;
+  border-left: 5px solid #047857 !important;
+}
+
+/* Error Toast */
+.Toastify__toast--error { 
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%) !important;
+  color: #ffffff !important;
+  border-left: 5px solid #b91c1c !important;
+}
+
+/* Warning Toast */
+.Toastify__toast--warning { 
+  background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%) !important;
+  color: #ffffff !important;
+  border-left: 5px solid #b45309 !important;
+}
+
+/* Info Toast */
+.Toastify__toast--info { 
+  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%) !important;
+  color: #ffffff !important;
+  border-left: 5px solid #1d4ed8 !important;
+}
+
+/* Progress Bar */
+.Toastify__progress-bar {
+  height: 5px !important;
+  background: rgba(255, 255, 255, 0.7) !important;
+}
+
+.Toastify__progress-bar--success {
+  background: rgba(255, 255, 255, 0.9) !important;
+}
+
+.Toastify__progress-bar--error {
+  background: rgba(255, 255, 255, 0.9) !important;
+}
+
+.Toastify__progress-bar--warning {
+  background: rgba(255, 255, 255, 0.9) !important;
+}
+
+.Toastify__progress-bar--info {
+  background: rgba(255, 255, 255, 0.9) !important;
+}
+
+/* Close Button */
+.Toastify__close-button {
+  color: rgba(255, 255, 255, 0.9) !important;
+  opacity: 0.9 !important;
+  font-size: 20px !important;
+  font-weight: bold !important;
+}
+
+.Toastify__close-button:hover {
+  opacity: 1 !important;
+}
+
+/* Mobile Responsive */
+@media only screen and (max-width: 480px) {
+  .Toastify__toast-container {
+    width: 100vw !important;
+    padding: 8px !important;
+    left: 0 !important;
+    right: 0 !important;
+    margin: 0 !important;
+  }
+  
+  .Toastify__toast {
+    border-radius: 8px !important;
+    margin-bottom: 8px !important;
+    font-size: 14px !important;
+    padding: 16px !important;
+  }
+}
+
+/* =====================================
+   RESPONSIVE HELPERS & MOBILE OPTIMIZATIONS
+   ===================================== */
+
+/* Base responsive font sizing */
+html {
+  font-size: 16px;
+}
+
+@media (max-width: 768px) {
+  html {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  html {
+    font-size: 13px;
+  }
+}
+
+/* Responsive typography */
+@media (max-width: 768px) {
+  body {
+    font-size: 13px;
+  }
+  
+  h1 { font-size: 1.75rem; }
+  h2 { font-size: 1.5rem; }
+  h3 { font-size: 1.25rem; }
+  h4 { font-size: 1.1rem; }
+}
+
+/* Container responsive */
+.container {
+  width: 100%;
+  padding-left: 16px;
+  padding-right: 16px;
+  margin: 0 auto;
+}
+
+@media (min-width: 768px) {
+  .container {
+    max-width: 720px;
+  }
+}
+
+@media (min-width: 992px) {
+  .container {
+    max-width: 960px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .container {
+    max-width: 1140px;
+  }
+}
+
+/* Responsive buttons */
+@media (max-width: 768px) {
+  .btn {
+    padding: 10px 14px;
+    font-size: 13px;
+    width: 100%;
+    justify-content: center;
+  }
+  
+  .btn-group {
+    flex-direction: column;
+    gap: 8px;
+  }
+  
+  .btn-group .btn {
+    width: 100%;
+  }
+}
+
+/* Responsive tables */
+@media (max-width: 768px) {
+  table {
+    font-size: 12px;
+  }
+  
+  th, td {
+    padding: 8px 6px;
+  }
+  
+  /* Stack table cells on mobile */
+  .table-responsive {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+@media (max-width: 480px) {
+  th, td {
+    padding: 6px 4px;
+    font-size: 11px;
+  }
+}
+
+/* Responsive forms */
+@media (max-width: 768px) {
+  .form-group {
+    margin-bottom: 12px;
+  }
+  
+  .form-group label {
+    font-size: 12px;
+  }
+  
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    padding: 10px 12px;
+    font-size: 14px;
+  }
+}
+
+/* Responsive cards */
+@media (max-width: 768px) {
+  .card {
+    border-radius: 4px;
+  }
+  
+  .card-header {
+    padding: 12px;
+    font-size: 14px;
+  }
+  
+  .card-body {
+    padding: 12px;
+  }
+}
+
+/* Grid system for responsive layouts */
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  margin-left: -8px;
+  margin-right: -8px;
+}
+
+.col {
+  flex: 1;
+  padding-left: 8px;
+  padding-right: 8px;
+  min-width: 0;
+}
+
+@media (max-width: 768px) {
+  .col {
+    flex: 0 0 100%;
+    max-width: 100%;
+  }
+  
+  .row {
+    flex-direction: column;
+  }
+}
+
+/* Display utilities */
+.d-block { display: block !important; }
+.d-inline { display: inline !important; }
+.d-inline-block { display: inline-block !important; }
+.d-none { display: none !important; }
+
+@media (max-width: 768px) {
+  .d-md-none { display: none !important; }
+  .d-md-block { display: block !important; }
+  .text-md-center { text-align: center; }
+  
+  .flex-md-column {
+    flex-direction: column !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .d-sm-none { display: none !important; }
+  .d-sm-block { display: block !important; }
+  .text-sm-center { text-align: center; }
+  
+  .flex-sm-column {
+    flex-direction: column !important;
+  }
+}
+
+@media (min-width: 769px) {
+  .d-desktop-only { display: block !important; }
+  .d-mobile-only { display: none !important; }
+}
+
+@media (max-width: 768px) {
+  .d-desktop-only { display: none !important; }
+  .d-mobile-only { display: block !important; }
+}
+
+/* Touch-friendly spacing */
+@media (max-width: 768px) {
+  .p-1 { padding: 6px; }
+  .p-2 { padding: 12px; }
+  .p-3 { padding: 18px; }
+  
+  .m-1 { margin: 6px; }
+  .m-2 { margin: 12px; }
+  .m-3 { margin: 18px; }
+}
+
+/* Responsive gap utilities */
+@media (max-width: 768px) {
+  .gap-1 { gap: 6px; }
+  .gap-2 { gap: 12px; }
+  .gap-3 { gap: 18px; }
+}
+
+/* Overflow handling for mobile */
+@media (max-width: 768px) {
+  .overflow-auto {
+    overflow: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+/* Responsive width utilities */
+.w-100 { width: 100% !important; }
+.w-75 { width: 75% !important; }
+.w-50 { width: 50% !important; }
+.w-25 { width: 25% !important; }
+
+@media (max-width: 768px) {
+  .w-md-100 { width: 100% !important; }
+  .w-md-auto { width: auto !important; }
+}
